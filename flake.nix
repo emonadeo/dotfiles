@@ -49,14 +49,18 @@
       url = "github:emonadeo/nvim";
       flake = false;
     };
-    spotx = {
-      url = "github:SpotX-Official/SpotX-Bash";
-      flake = false;
-    };
     paneru = {
       url = "github:karinushka/paneru";
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.nix-darwin.follows = "nix-darwin";
+    };
+    spotx = {
+      url = "github:SpotX-Official/SpotX-Bash";
+      flake = false;
+    };
+    urw-base35-fonts = {
+      url = "github:ArtifexSoftware/urw-base35-fonts";
+      flake = false;
     };
     yazi-flavors = {
       url = "github:yazi-rs/flavors";

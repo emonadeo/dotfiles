@@ -1,9 +1,17 @@
-{ lib, moduleWithSystem, ... }:
+{
+  lib,
+  moduleWithSystem,
+  self,
+  ...
+}:
 {
   flake.nixosModules.fonts = moduleWithSystem (
-    _perSystem@{ config, ... }:
+    _perSystem@{ config, self', ... }:
     _nixos@{ pkgs, ... }:
     {
+      # TODO: Tidy
+      imports = [ self.nixosModules.urw-base35-fonts ];
+      urw-base35-fonts.enable = true;
       fonts = {
         enableDefaultPackages = false;
         packages = map (font: font.package) (
