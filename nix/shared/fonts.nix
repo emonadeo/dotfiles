@@ -5,14 +5,15 @@
   ...
 }:
 {
-  flake.nixosModules.fonts = moduleWithSystem (
+  flake.sharedModules.fonts = moduleWithSystem (
     _perSystem@{ config, self', ... }:
-    _nixos@{ pkgs, ... }:
+    _shared@{ pkgs, ... }:
     {
-      # TODO: Tidy
-      imports = [ self.nixosModules.urw-base35-fonts ];
+      imports = [ self.sharedModules.urw-base35-fonts ];
       urw-base35-fonts.enable = true;
-      fonts = {
+
+      # TODO: Tidy
+      fonts = lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
         enableDefaultPackages = false;
         packages = map (font: font.package) (
           builtins.concatLists [

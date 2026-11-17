@@ -18,6 +18,7 @@
         self.darwinModules.ghostty
         self.darwinModules.paneru
         self.darwinModules.shell
+        self.sharedModules.fonts
         self.sharedModules.nix
         self.sharedModules.time
       ];

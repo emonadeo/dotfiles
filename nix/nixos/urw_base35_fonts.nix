@@ -1,6 +1,6 @@
 { lib, moduleWithSystem, ... }:
 {
-  flake.nixosModules.urw-base35-fonts = moduleWithSystem (
+  flake.sharedModules.urw-base35-fonts = moduleWithSystem (
     _perSystem@{ self', ... }:
     _nixos@{ config, pkgs, ... }:
     let
@@ -10,11 +10,12 @@
       options.urw-base35-fonts = {
         enable = lib.mkEnableOption "urw-base35-fonts";
         enableSubstitutions = lib.mkOption {
-          default = true;
+          default = pkgs.stdenv.hostPlatform.isLinux;
           example = false;
           description = "
             Whether to enable substituting the 35 fonts required by
             Adobe Postscript Language Level 2 with URW alternatives.
+            Always disabled on darwin.
           ";
         };
         package = lib.mkOption {
@@ -24,6 +25,8 @@
       config = lib.mkIf cfg.enable {
         fonts = {
           packages = [ cfg.package ];
+        }
+        // lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
           fontconfig = {
             aliases = lib.mkIf cfg.enableSubstitutions {
               # Bookman

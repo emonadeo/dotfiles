@@ -28,13 +28,13 @@
         inputs.nixos-hardware.nixosModules.common-gpu-amd
         self.nixosModules.ai
         self.nixosModules.audio
-        self.nixosModules.fonts
         self.nixosModules.gaming
         self.nixosModules.networking
         self.nixosModules.notifications
         self.nixosModules.shell
         self.nixosModules.terminal
         self.nixosModules.xdg
+        self.sharedModules.fonts
         self.sharedModules.nix
         self.sharedModules.time
       ];
