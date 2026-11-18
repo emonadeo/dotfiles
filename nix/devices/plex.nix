@@ -34,8 +34,7 @@
         pkgs.typst
         pkgs.vesktop
         pkgs.zathura
-        # BUG: Build failure
-        # pkgs.zed-editor
+        pkgs.zed-editor
         self'.packages.affinity
         self'.packages.helium
         self'.packages.librewolf

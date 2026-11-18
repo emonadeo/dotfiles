@@ -149,6 +149,8 @@
 
       services.tailscale.enable = true;
 
+      programs.ssh.startAgent = true;
+
       hardware = {
         bluetooth = {
           enable = true;
