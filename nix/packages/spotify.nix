@@ -8,16 +8,17 @@
           old.nativeBuildInputs
           ++ ([
             pkgs.bashNonInteractive
-            pkgs.perl
-            pkgs.unzip
-            pkgs.zip
             pkgs.curl
+            pkgs.perl
+            pkgs.procps
+            pkgs.unzip
+            pkgs.util-linux
+            pkgs.zip
           ])
           ++ (lib.optionals pkgs.stdenv.hostPlatform.isDarwin [
             pkgs.darwin.DarwinTools
             # pkgs.darwin.sigtool
             pkgs.darwin.system_cmds
-            pkgs.util-linux
           ]);
 
         installPhase =

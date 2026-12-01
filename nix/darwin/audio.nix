@@ -48,19 +48,21 @@
         };
       };
 
-      launchd.user.agents.mpd-now-playable = {
-        serviceConfig = {
-          Label = "me.00dani.mpd-now-playable";
-          KeepAlive = true;
-          RunAtLoad = true;
-          StandardOutPath = "/tmp/mpd-now-playable.log";
-          StandardErrorPath = "/tmp/mpd-now-playable.err.log";
-          EnvironmentVariables = {
-            MPD_HOST = mpdAddress;
-          };
-          Program = lib.getExe self'.packages.mpd-now-playable;
-        };
-      };
+      # BUG: Build failure
+      # See <https://github.com/NixOS/nixpkgs/issues/592906>
+      # launchd.user.agents.mpd-now-playable = {
+      #   serviceConfig = {
+      #     Label = "me.00dani.mpd-now-playable";
+      #     KeepAlive = true;
+      #     RunAtLoad = true;
+      #     StandardOutPath = "/tmp/mpd-now-playable.log";
+      #     StandardErrorPath = "/tmp/mpd-now-playable.err.log";
+      #     EnvironmentVariables = {
+      #       MPD_HOST = mpdAddress;
+      #     };
+      #     Program = lib.getExe self'.packages.mpd-now-playable;
+      #   };
+      # };
     }
   );
 }
