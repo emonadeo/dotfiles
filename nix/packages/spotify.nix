@@ -30,7 +30,7 @@
             [
               # TODO: Do not skip codesigning
               ''
-                SSL_CERT_FILE="${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt" bash ${inputs.spotx + /spotx.sh} --force --blockupdates --skipcodesign -P "${path}"
+                SSL_CERT_FILE="${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt" bash ${inputs.spotx}/spotx.sh --force --blockupdates --skipcodesign -P "${path}"
                 runHook postInstall
               ''
             ]

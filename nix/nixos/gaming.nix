@@ -5,7 +5,6 @@
     _nixos@{ pkgs, ... }:
     {
       environment.systemPackages = [
-        pkgs.nur.repos.forkprince.hytale
         pkgs.dolphin-emu # Gamecube/Wii Emulator
         # BUG: Build failure
         # pkgs.dusklight # The Legend of Zelda: Twilight Princess

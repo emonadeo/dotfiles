@@ -1,0 +1,66 @@
+[all_follow]
+flake-parts = "flake-parts"
+import-tree = "import-tree"
+nix-darwin = "nix-darwin"
+nixpkgs = "nixpkgs"
+
+[inputs.affinity]
+url = "github:mrshmllow/affinity-nix"
+
+[inputs.apple-emoji-ttf]
+url = "github:samuelngs/apple-emoji-ttf/v1"
+
+[inputs.catppuccin-ghostty]
+url = "github:catppuccin/ghostty"
+type = "fetch"
+
+[inputs.cursor-shaders]
+url = "github:sahaj-b/cursor-shaders"
+type = "fetch"
+
+[inputs.flake-parts]
+url = "github:hercules-ci/flake-parts"
+
+[inputs.import-tree]
+url = "github:vic/import-tree"
+
+[inputs.nix-darwin]
+url = "github:nix-darwin/nix-darwin"
+
+[inputs.nix-index-database]
+url = "github:nix-community/nix-index-database"
+
+[inputs.nixos-hardware]
+url = "github:NixOS/nixos-hardware"
+
+[inputs.nixpkgs]
+url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.xz"
+
+[inputs.nu_scripts]
+url = "github:nushell/nu_scripts"
+type = "fetch"
+
+[inputs.nur]
+url = "github:nix-community/NUR"
+
+[inputs.nvim]
+url = "github:emonadeo/nvim"
+type = "fetch"
+
+[inputs.paneru]
+url = "github:karinushka/paneru"
+
+[inputs.spotx]
+url = "github:SpotX-Official/SpotX-Bash"
+type = "fetch"
+
+[inputs.urw-base35-fonts]
+url = "github:ArtifexSoftware/urw-base35-fonts"
+type = "fetch"
+
+[inputs.wrappers]
+url = "github:nix-community/nix-wrapper-modules"
+
+[inputs.yazi-flavors]
+url = "github:yazi-rs/flavors"
+type = "fetch"

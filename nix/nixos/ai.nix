@@ -7,14 +7,6 @@
       # PERF: These models take up a lot of disk space. Choose one in the future.
       models = [
         (pkgs.fetchFromHuggingFace {
-          name = "gemma-4-12B-it-Q8_0";
-          backend = "lfs";
-          repoId = "ggml-org/gemma-4-12B-it-GGUF";
-          rootDir = "gemma-4-12B-it-Q8_0.gguf";
-          rev = "7e0fbb8205d1f4857f4606a38a65023aaeb5f544";
-          hash = "sha256-RTBGQx5MxhiNe4L3JOrbAwkkgFW1OccTMwoXmkM0Hz0=";
-        })
-        (pkgs.fetchFromHuggingFace {
           name = "gemma-4-26B-A4B-it-Q8_0";
           backend = "lfs";
           repoId = "ggml-org/gemma-4-26B-A4B-it-GGUF";
