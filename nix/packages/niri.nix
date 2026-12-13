@@ -24,10 +24,7 @@
       ];
       env = {
         EDITOR = "${self'.packages.neovim}/bin/neovim";
-        NIXOS_OZONE_WL = "1";
-        QT_QPA_PLATFORM = "wayland";
         SHLVL = "1";
-        XCURSOR_PATH = "${self'.packages.tahoe-cursor}/share/icons";
       };
       prefixVar = [
         [
@@ -43,15 +40,18 @@
         ]
       ];
       settings = {
+        environment = {
+          NIXOS_OZONE_WL = "1";
+          GTK_IM_MODULE = "ibus";
+          QT_IM_MODULE = "ibus";
+          QT_QPA_PLATFORM = "wayland";
+          XCURSOR_PATH = "${self'.packages.tahoe-cursor}/share/icons";
+        };
+
         # Make niri ask applications to omit their client-side decorations.
         prefer-no-csd = true;
 
         input = {
-          keyboard = {
-            xkb = {
-              layout = "eu"; # EurKEY
-            };
-          };
           mouse = {
             accel-profile = "flat";
           };

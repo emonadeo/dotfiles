@@ -31,6 +31,7 @@
         pkgs.croc
         pkgs.dolphin-emu # Gamecube/Wii Emulator
         pkgs.proton-vpn
+        pkgs.signal-desktop
         pkgs.typst
         pkgs.vesktop
         pkgs.zathura

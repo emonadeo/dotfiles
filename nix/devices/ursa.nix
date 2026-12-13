@@ -49,6 +49,7 @@
         (pkgs.ffmpeg-full.override { withUnfree = true; })
         pkgs.godot
         pkgs.proton-vpn
+        pkgs.signal-desktop
         pkgs.teamspeak6-client
         pkgs.telegram-desktop
         pkgs.typst
@@ -110,12 +111,26 @@
         { device = "/dev/disk/by-uuid/5f2dd594-5fd5-432a-bdc0-bea2ea38d926"; }
       ];
 
-      # Select internationalisation properties.
-      i18n.defaultLocale = "en_US.UTF-8";
+      i18n = {
+        defaultLocale = "en_US.UTF-8";
+        inputMethod = {
+          enable = true;
+          type = "ibus";
+        };
+      };
+      services.xserver.xkb = {
+        layout = "de";
+        variant = "neo_qwerty";
+      };
       console = {
         font = "Lat2-Terminus16";
         useXkbConfig = true; # use xkb.options in tty.
       };
+      # HACK: Enable `graphical-desktop` to populate "X11/xorg.conf.d/00-keyboard.conf"
+      # so it gets picked up by `systemd-localed` (which niri and uses).
+      # See <https://github.com/NixOS/nixpkgs/blob/nixos-26.11/nixos/modules/services/misc/graphical-desktop.nix>
+      services.graphical-desktop.enable = true;
+      services.speechd.enable = false;
 
       users = {
         users.${self.lib.user.handle} = {
