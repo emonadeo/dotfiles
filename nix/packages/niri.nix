@@ -25,7 +25,7 @@
       env = {
         EDITOR = "${self'.packages.neovim}/bin/neovim";
         SHLVL = "1";
-        XCURSOR_PATH = "${self'.packages.macos27-cursors}/share/icons";
+        XCURSOR_PATH = "${self'.packages.macos26-cursors}/share/icons";
       };
       prefixVar = [
         [
@@ -34,8 +34,8 @@
           (toString (
             pkgs.writeTextDir "gtk-3.0/settings.ini" ''
               [Settings]
-              gtk-cursor-theme-name=macos27
-              gtk-cursor-theme-size=42
+              gtk-cursor-theme-name=macos26
+              gtk-cursor-theme-size=32
             ''
           ))
         ]
@@ -115,8 +115,8 @@
         };
 
         cursor = {
-          xcursor-theme = "macos27";
-          xcursor-size = 42;
+          xcursor-theme = "macos26";
+          xcursor-size = 32;
         };
 
         overview = {

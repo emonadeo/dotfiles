@@ -65,6 +65,7 @@ url = "github:nix-community/nix-wrapper-modules"
 url = "github:yazi-rs/flavors"
 type = "fetch"
 
+# TODO: Find nicer macos27 cursor rips. These have odd scaling.
 [inputs.macos27-cursors]
 url = "github:Juwan-Hwang/macOS27-Cursors"
 type = "fetch"
