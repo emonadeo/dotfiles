@@ -25,6 +25,7 @@
       env = {
         EDITOR = "${self'.packages.neovim}/bin/neovim";
         SHLVL = "1";
+        XCURSOR_PATH = "${self'.packages.macos27-cursors}/share/icons";
       };
       prefixVar = [
         [
@@ -33,8 +34,8 @@
           (toString (
             pkgs.writeTextDir "gtk-3.0/settings.ini" ''
               [Settings]
-              gtk-cursor-theme-name=Tahoe
-              gtk-cursor-theme-size=36
+              gtk-cursor-theme-name=macos27
+              gtk-cursor-theme-size=42
             ''
           ))
         ]
@@ -45,7 +46,6 @@
           GTK_IM_MODULE = "ibus";
           QT_IM_MODULE = "ibus";
           QT_QPA_PLATFORM = "wayland";
-          XCURSOR_PATH = "${self'.packages.tahoe-cursor}/share/icons";
         };
 
         # Make niri ask applications to omit their client-side decorations.
@@ -115,8 +115,8 @@
         };
 
         cursor = {
-          xcursor-theme = "Tahoe";
-          xcursor-size = 36;
+          xcursor-theme = "macos27";
+          xcursor-size = 42;
         };
 
         overview = {
@@ -174,6 +174,12 @@
 
           # Application Launcher
           "Mod+Space".spawn = [
+            "rofi"
+            "-show"
+            "drun"
+          ];
+          # Alias for application Launcher
+          "Mod+Return".spawn = [
             "rofi"
             "-show"
             "drun"

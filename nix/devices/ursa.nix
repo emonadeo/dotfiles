@@ -44,6 +44,7 @@
       environment.systemPackages = [
         pkgs.aseprite
         pkgs.audacity
+        pkgs.chromium
         pkgs.cinny-desktop # Matrix client
         pkgs.croc
         (pkgs.ffmpeg-full.override { withUnfree = true; })
@@ -113,18 +114,18 @@
 
       i18n = {
         defaultLocale = "en_US.UTF-8";
+        # dead keys support
         inputMethod = {
           enable = true;
           type = "ibus";
         };
       };
-      services.xserver.xkb = {
-        layout = "de";
-        variant = "neo_qwerty";
-      };
+
+      services.xserver.xkb.layout = "eu";
+
       console = {
         font = "Lat2-Terminus16";
-        useXkbConfig = true; # use xkb.options in tty.
+        useXkbConfig = true; # use xkb config in tty.
       };
       # HACK: Enable `graphical-desktop` to populate "X11/xorg.conf.d/00-keyboard.conf"
       # so it gets picked up by `systemd-localed` (which niri and uses).

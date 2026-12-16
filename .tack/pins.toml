@@ -64,3 +64,7 @@ url = "github:nix-community/nix-wrapper-modules"
 [inputs.yazi-flavors]
 url = "github:yazi-rs/flavors"
 type = "fetch"
+
+[inputs.macos27-cursors]
+url = "github:Juwan-Hwang/macOS27-Cursors"
+type = "fetch"

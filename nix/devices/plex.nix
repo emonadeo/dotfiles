@@ -27,6 +27,7 @@
 
       environment.systemPackages = [
         pkgs.audacity
+        pkgs.chromium
         pkgs.cinny-desktop # Matrix client
         pkgs.croc
         pkgs.dolphin-emu # Gamecube/Wii Emulator
