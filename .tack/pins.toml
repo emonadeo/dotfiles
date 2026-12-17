@@ -69,3 +69,6 @@ type = "fetch"
 [inputs.macos27-cursors]
 url = "github:Juwan-Hwang/macOS27-Cursors"
 type = "fetch"
+
+[inputs.home-manager]
+url = "github:nix-community/home-manager"
