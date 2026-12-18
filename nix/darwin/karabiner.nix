@@ -18,6 +18,7 @@
         home = {
           file = {
             karabiner-config = {
+              force = true;
               recursive = true;
               source = ../../karabiner;
               target = ".config/karabiner";

@@ -1,7 +1,7 @@
 Everything that can be configured will be configured.
 
 > [!NOTE]
-> Because [Karabiner Elements](https://karabiner-elements.pqrs.org/) is broken and poorly maintained in both `nixpkgs`
+> **macOS:** Because [Karabiner Elements](https://karabiner-elements.pqrs.org/) is broken and poorly maintained in both `nixpkgs`
 > and `nix-darwin`, it has to be manually installed.
 > See <https://github.com/nix-darwin/nix-darwin/issues/1041>
 

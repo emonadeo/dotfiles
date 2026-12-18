@@ -1,6 +1,6 @@
 {
   "global": {
-    "show_in_menu_bar": true
+    "show_in_menu_bar": false
   },
   "profiles": [
     {
@@ -18,7 +18,7 @@
         },
         "rules": [
           {
-            "description": "layer toggles (caps lock, right cmd, escape)",
+            "description": "modifiers & layer toggles (caps lock, right cmd, escape)",
             "manipulators": [
               {
                 "type": "basic",
@@ -42,12 +42,16 @@
               {
                 "type": "basic",
                 "from": {
-                  "key_code": "escape",
+                  "key_code": "left_control",
                   "modifiers": { "optional": ["any"] }
                 },
                 "to": [{ "set_variable": { "name": "layer", "value": 2 } }],
-                "to_after_key_up": [{ "set_variable": { "name": "layer", "value": 0 } }],
-                "to_if_alone": [{ "key_code": "escape" }]
+                "to_after_key_up": [{ "set_variable": { "name": "layer", "value": 0 } }]
+              },
+              {
+                "type": "basic",
+                "from": { "key_code": "fn", "modifiers": { "optional": ["any"] } },
+                "to": [{ "key_code": "left_control" }]
               }
             ]
           },
@@ -284,6 +288,78 @@
                 "conditions": [{ "type": "variable_if", "name": "layer", "value": 2 }],
                 "from": { "key_code": "l", "modifiers": { "optional": ["any"] } },
                 "to": [{ "key_code": "right_arrow" }]
+              },
+              {
+                "type": "basic",
+                "conditions": [{ "type": "variable_if", "name": "layer", "value": 2 }],
+                "from": { "key_code": "f1", "modifiers": { "optional": ["any"] } },
+                "to": [{ "key_code": "f1", "modifiers": ["fn"] }]
+              },
+              {
+                "type": "basic",
+                "conditions": [{ "type": "variable_if", "name": "layer", "value": 2 }],
+                "from": { "key_code": "f2", "modifiers": { "optional": ["any"] } },
+                "to": [{ "key_code": "f2", "modifiers": ["fn"] }]
+              },
+              {
+                "type": "basic",
+                "conditions": [{ "type": "variable_if", "name": "layer", "value": 2 }],
+                "from": { "key_code": "f3", "modifiers": { "optional": ["any"] } },
+                "to": [{ "key_code": "f3", "modifiers": ["fn"] }]
+              },
+              {
+                "type": "basic",
+                "conditions": [{ "type": "variable_if", "name": "layer", "value": 2 }],
+                "from": { "key_code": "f4", "modifiers": { "optional": ["any"] } },
+                "to": [{ "key_code": "f4", "modifiers": ["fn"] }]
+              },
+              {
+                "type": "basic",
+                "conditions": [{ "type": "variable_if", "name": "layer", "value": 2 }],
+                "from": { "key_code": "f5", "modifiers": { "optional": ["any"] } },
+                "to": [{ "key_code": "f5", "modifiers": ["fn"] }]
+              },
+              {
+                "type": "basic",
+                "conditions": [{ "type": "variable_if", "name": "layer", "value": 2 }],
+                "from": { "key_code": "f6", "modifiers": { "optional": ["any"] } },
+                "to": [{ "key_code": "f6", "modifiers": ["fn"] }]
+              },
+              {
+                "type": "basic",
+                "conditions": [{ "type": "variable_if", "name": "layer", "value": 2 }],
+                "from": { "key_code": "f7", "modifiers": { "optional": ["any"] } },
+                "to": [{ "key_code": "f7", "modifiers": ["fn"] }]
+              },
+              {
+                "type": "basic",
+                "conditions": [{ "type": "variable_if", "name": "layer", "value": 2 }],
+                "from": { "key_code": "f8", "modifiers": { "optional": ["any"] } },
+                "to": [{ "key_code": "f8", "modifiers": ["fn"] }]
+              },
+              {
+                "type": "basic",
+                "conditions": [{ "type": "variable_if", "name": "layer", "value": 2 }],
+                "from": { "key_code": "f9", "modifiers": { "optional": ["any"] } },
+                "to": [{ "key_code": "f9", "modifiers": ["fn"] }]
+              },
+              {
+                "type": "basic",
+                "conditions": [{ "type": "variable_if", "name": "layer", "value": 2 }],
+                "from": { "key_code": "f10", "modifiers": { "optional": ["any"] } },
+                "to": [{ "key_code": "f10", "modifiers": ["fn"] }]
+              },
+              {
+                "type": "basic",
+                "conditions": [{ "type": "variable_if", "name": "layer", "value": 2 }],
+                "from": { "key_code": "f11", "modifiers": { "optional": ["any"] } },
+                "to": [{ "key_code": "f11", "modifiers": ["fn"] }]
+              },
+              {
+                "type": "basic",
+                "conditions": [{ "type": "variable_if", "name": "layer", "value": 2 }],
+                "from": { "key_code": "f12", "modifiers": { "optional": ["any"] } },
+                "to": [{ "key_code": "f12", "modifiers": ["fn"] }]
               }
             ]
           }
